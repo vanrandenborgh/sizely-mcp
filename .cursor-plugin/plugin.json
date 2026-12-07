@@ -1,0 +1,11 @@
+{
+  "name": "sizely",
+  "version": "1.0.0",
+  "description": "Find ready-made furniture from online shops that fits a measured niche or wall, by exact centimetres. Remote MCP server, free, no account or API key.",
+  "author": { "name": "Sizely" },
+  "homepage": "https://www.sizely.de/en/for-ai-assistants",
+  "repository": "https://github.com/vanrandenborgh/sizely-mcp",
+  "license": "MIT",
+  "keywords": ["furniture", "interior", "shopping", "home", "dimensions", "measurements", "niche", "remote-mcp"],
+  "logo": "assets/logo.svg"
+}
