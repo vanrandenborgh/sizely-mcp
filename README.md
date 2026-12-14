@@ -2,7 +2,7 @@
 
 [Sizely](https://www.sizely.de/en/) finds ready-made furniture from many online shops that fits a measured space: a niche between two walls, or a free piece of wall. You give the size in centimetres, Sizely returns only furniture that really fits, with dimensions, price and a link to the shop.
 
-This repository only describes the **remote MCP server** at `https://www.sizely.de/mcp` (Streamable HTTP). It is free and needs **no account and no API key**. Nothing to install or run locally.
+This repository only describes the **remote MCP server** at `https://www.sizely.de/mcp` (Streamable HTTP). It is free and needs **no account and no API key**. Nothing to install or run locally. (Shops listed on Sizely can optionally send their own key to search only their products, see below.)
 
 ## Install
 
@@ -33,17 +33,37 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=sizely&config=eyJ1cmwiOiJodH
 | `find_similar` | Alternatives that fit the same space (other shops, colours, cheaper) |
 | `plan_wall` | Several pieces that fill a wall or niche together (e.g. three shelves for 300 cm) |
 | `create_search_alert` | Mail alert for new matches, double opt-in, no account |
+| `create_price_alert` | One mail when a piece of furniture (or the same article in another shop) reaches a desired price; only for products whose price changes often (`price_alert` in `get_product`), double opt-in, no account |
 | `list_categories`, `list_countries` | Valid categories and countries with product counts |
+
+The server also offers ready-made MCP prompts for each of these tasks (niche, wall, wall plan, similar furniture, search alert, price alert).
 
 ## Example prompts
 
 - "Use Sizely to find a shelf for my niche: 40 cm wide, 30 cm deep, at most 180 cm high."
 - "Find a sideboard for a 120 cm wall, white, under 300 euros."
 - "Plan furniture for a 300 cm wall, 40 cm deep."
+- "This sideboard is too expensive. Tell me by mail when it costs less than 200 euros."
 
 ## Countries
 
 Germany, Austria, Switzerland, Spain, France, Italy, Netherlands, Portugal, Belgium and the United Kingdom (parameter `country`, default `de`).
+
+## Shop API key (optional)
+
+Shops listed on Sizely find a secret API key (`sk_…`) in their partner area. Sent as header `Authorization: Bearer sk_…`, it limits `search_furniture_by_size` (and the JSON search `/api/search`) to the shop's own products, with links straight to its product pages and its own rate limits, e.g. for a size search on the shop's own website or in its own assistant. The key covers only the search and does not belong in public code.
+
+```json
+{
+  "mcpServers": {
+    "my-shop-on-sizely": {
+      "type": "http",
+      "url": "https://www.sizely.de/mcp",
+      "headers": { "Authorization": "Bearer sk_..." }
+    }
+  }
+}
+```
 
 ## Links
 
