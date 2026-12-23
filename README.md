@@ -1,6 +1,6 @@
 # Sizely MCP server
 
-[Sizely](https://www.sizely.de/en/) finds ready-made furniture from many online shops that fits a measured space: a niche between two walls, or a free piece of wall. You give the size in centimetres, Sizely returns only furniture that really fits, with dimensions, price and a link to the shop.
+[Sizely](https://www.sizely.de/en/) finds ready-made furniture from many online shops that fits a measured space: a niche between two walls, or a free piece of wall. Rugs, runners and doormats are found by the free floor area. You give the size in centimetres, Sizely returns only what really fits, with dimensions, price and a link to the shop.
 
 This repository only describes the **remote MCP server** at `https://www.sizely.de/mcp` (Streamable HTTP). It is free and needs **no account and no API key**. Nothing to install or run locally. (Shops listed on Sizely can optionally send their own key to search only their products, see below.)
 
@@ -28,11 +28,11 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=sizely&config=eyJ1cmwiOiJodH
 
 | Tool | What it does |
 |---|---|
-| `search_furniture_by_size` | Furniture that fits a niche (width + depth) or a wall (width), optional height, price, category, colour, country |
+| `search_furniture_by_size` | Furniture that fits a niche (width + depth) or a wall (width), optional height, price, category, colour, country. With `type=floor`: rugs, runners and doormats for a floor area (`width` + `length`, optional `shape` round/rectangular/runner, `smaller_by` percent, `max_pile` mm) |
 | `get_product` | All details of one match: dimensions, description, delivery time, price history, other colours and sizes |
 | `find_similar` | Alternatives that fit the same space (other shops, colours, cheaper) |
 | `plan_wall` | Several pieces that fill a wall or niche together (e.g. three shelves for 300 cm) |
-| `create_search_alert` | Mail alert for new matches, double opt-in, no account |
+| `create_search_alert` | Mail alert for new matches (furniture or rugs), double opt-in, no account |
 | `create_price_alert` | One mail when a piece of furniture (or the same article in another shop) reaches a desired price; only for products whose price changes often (`price_alert` in `get_product`), double opt-in, no account |
 | `list_categories`, `list_countries` | Valid categories and countries with product counts |
 
@@ -43,6 +43,8 @@ The server also offers ready-made MCP prompts for each of these tasks (niche, wa
 - "Use Sizely to find a shelf for my niche: 40 cm wide, 30 cm deep, at most 180 cm high."
 - "Find a sideboard for a 120 cm wall, white, under 300 euros."
 - "Plan furniture for a 300 cm wall, 40 cm deep."
+- "Which rugs fit a free floor area of 200 × 300 cm in my living room?"
+- "Find a round rug, 120 cm across, for under the dining table."
 - "This sideboard is too expensive. Tell me by mail when it costs less than 200 euros."
 
 ## Countries

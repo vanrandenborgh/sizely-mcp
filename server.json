@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.vanrandenborgh/sizely",
   "title": "Sizely",
-  "description": "Find ready-made furniture from online shops that fits a niche or wall by exact size.",
-  "version": "1.1.0",
+  "description": "Find ready-made furniture that fits a niche or wall, and rugs that fit a floor area, by exact size.",
+  "version": "1.2.0",
   "websiteUrl": "https://www.sizely.de/en/for-ai-assistants",
   "repository": {
     "url": "https://github.com/vanrandenborgh/sizely-mcp",
