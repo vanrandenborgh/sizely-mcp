@@ -3,7 +3,7 @@
   "name": "io.github.vanrandenborgh/sizely",
   "title": "Sizely",
   "description": "Search rugs and furniture by exact size: fits your niche, wall or floor area. Free, no API key.",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "websiteUrl": "https://www.sizely.de/en/for-ai-assistants",
   "repository": {
     "url": "https://github.com/vanrandenborgh/sizely-mcp",

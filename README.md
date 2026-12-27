@@ -36,6 +36,8 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=sizely&config=eyJ1cmwiOiJodH
 | `create_price_alert` | One mail when a piece of furniture (or the same article in another shop) reaches a desired price; only for products whose price changes often (`price_alert` in `get_product`), double opt-in, no account |
 | `list_categories`, `list_countries` | Valid categories and countries with product counts |
 
+**Skirting boards:** `search_furniture_by_size`, `find_similar` (with a space of its own), `plan_wall` (board at the back) and `create_search_alert` take `skirting_depth` and `skirting_height` in cm. In a niche the board runs left, right and at the back, so furniture standing on the floor may be twice its depth narrower and once less deep; at a wall only the back counts. Furniture on feet at least as high as the board, and wall units, keep the whole space; each result then says `stands_over_skirting`.
+
 The server also offers ready-made MCP prompts for each of these tasks (niche, wall, wall plan, similar furniture, search alert, price alert).
 
 ## Example prompts
@@ -43,6 +45,7 @@ The server also offers ready-made MCP prompts for each of these tasks (niche, wa
 - "Use Sizely to find a shelf for my niche: 40 cm wide, 30 cm deep, at most 180 cm high."
 - "Find a sideboard for a 120 cm wall, white, under 300 euros."
 - "Plan furniture for a 300 cm wall, 40 cm deep."
+- "My niche is 80 × 35 cm and has a skirting board 6 cm high and 1.5 cm deep. What fits?"
 - "Which rugs fit a free floor area of 200 × 300 cm in my living room?"
 - "Find a round rug, 120 cm across, for under the dining table."
 - "This sideboard is too expensive. Tell me by mail when it costs less than 200 euros."
