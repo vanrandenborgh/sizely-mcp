@@ -1,6 +1,6 @@
 # Sizely MCP server
 
-[Sizely](https://www.sizely.de/en/) finds ready-made furniture from many online shops that fits a measured space: a niche between two walls, or a free piece of wall. Rugs, runners and doormats are found by the free floor area. You give the size in centimetres, Sizely returns only what really fits, with dimensions, price and a link to the shop.
+[Sizely](https://www.sizely.de/en/) finds ready-made furniture from many online shops that fits a measured space: a niche between two walls, or a free piece of wall. It also searches **rugs by size**: rugs, runners and doormats that fit a free floor area. You give the size in centimetres, Sizely returns only what really fits, with dimensions, price and a link to the shop.
 
 This repository only describes the **remote MCP server** at `https://www.sizely.de/mcp` (Streamable HTTP). It is free and needs **no account and no API key**. Nothing to install or run locally. (Shops listed on Sizely can optionally send their own key to search only their products, see below.)
 
